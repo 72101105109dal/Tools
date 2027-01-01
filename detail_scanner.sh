@@ -48,7 +48,7 @@ detail_scan(){
 
 
     echo "nmap -sUVC -T4 -p ${ports[@]} -r -n -Pn ${target} -oN ${target}_version"
-
+    nmap -sUVC -T4 -p ${ports[@]} -r -n -Pn ${target} -oN ${target}_version
 }
 
 
