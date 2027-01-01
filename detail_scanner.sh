@@ -1,11 +1,12 @@
 #!/bin/bash
 
 target=$1
+mode=$2
 
 nmap_tcp(){
     
-    echo "nmap -sS --min-rate 2000 -p 1-4000 -n -r -Pn ${target} -vv -oN ${target}_tcp.txt"
-    nmap -sS --min-rate 2000 -p 1-4000 -n -r -Pn ${target} -vv -oN ${target}_tcp.txt
+    echo "nmap -sS --min-rate 2000 -p- -n -r -Pn ${target} -vv -oN ${target}_tcp.txt"
+    nmap -sS --min-rate 2000 -p- -n -r -Pn ${target} -vv -oN ${target}_tcp.txt
 
 }
 
@@ -53,14 +54,24 @@ detail_scan(){
 
 if [ $# == 0 ]; then
 
-    echo "./detail_scanner.sh <target>"
-
-else
-
-    nmap_tcp $1
-    nmap_udp $1
-    detail_scan $1
+    echo "./detail_scanner.sh <target> <mode>"
 
 fi
 
+if [ ${mode} = "tcp" ]; then
+
+    nmap_tcp $1
+
+elif [ ${mode} = "udp" ]; then
+    
+    nmap_udp $1
+
+elif [ ${mode} = "both" ]; then
+
+    nmap_tcp $1
+    nmap_udp $1
+
+fi
+
+detail_scan $1
 
